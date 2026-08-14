@@ -5,6 +5,8 @@ type PhotoProps = {
   alt: string;
   /** Deskripsi shot dari shot list riset 08 — tampil selama foto belum masuk. */
   shot: string;
+  /** CSS object-position, untuk foto yang subjeknya tidak di tengah bingkai. */
+  focus?: string;
   className?: string;
   sizes?: string;
   priority?: boolean;
@@ -15,7 +17,7 @@ type PhotoProps = {
  * (1) grading seragam yang menyatukan foto stock dari sumber berbeda,
  * (2) selama src kosong, yang tampil adalah kartu shot list — bukan gambar rusak.
  */
-export function Photo({ src, alt, shot, className = "", sizes, priority }: PhotoProps) {
+export function Photo({ src, alt, shot, focus, className = "", sizes, priority }: PhotoProps) {
   if (!src) {
     return (
       <div
@@ -34,6 +36,7 @@ export function Photo({ src, alt, shot, className = "", sizes, priority }: Photo
         fill
         sizes={sizes ?? "100vw"}
         priority={priority}
+        style={focus ? { objectPosition: focus } : undefined}
         className="photo-grade object-cover"
       />
       {/* Angkat blacks sedikit — kesan film, bukan digital pekat. */}

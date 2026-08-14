@@ -68,11 +68,15 @@ export function SiteFooter() {
             <p className="font-mono text-label uppercase">
               Foto:{" "}
               {credits.map((c, i) => (
-                <span key={c.url}>
+                <span key={c.author}>
                   {i > 0 ? " · " : ""}
-                  <a href={c.url} target="_blank" rel="noreferrer" className="underline underline-offset-4">
-                    {c.author}
-                  </a>
+                  {c.url ? (
+                    <a href={c.url} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+                      {c.author}
+                    </a>
+                  ) : (
+                    c.author
+                  )}
                 </span>
               ))}{" "}
               via Unsplash
