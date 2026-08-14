@@ -50,7 +50,7 @@ export function OrderSheet({ open, onClose }: { open: boolean; onClose: () => vo
 
   return (
     <div role="dialog" aria-modal="true" aria-label="Pesanan kamu" className="fixed inset-0 z-50 flex items-end sm:items-center sm:justify-center">
-      <button type="button" aria-label="Tutup" onClick={onClose} className="absolute inset-0 bg-ink/50" />
+      <button type="button" aria-label="Tutup" onClick={onClose} className="absolute inset-0 bg-scrim/50" />
 
       <div className="relative flex max-h-[92vh] w-full flex-col overflow-y-auto rounded-t-[16px] border-t border-line bg-paper p-6 sm:max-w-lg sm:rounded-card sm:border">
         <div className="flex items-baseline justify-between gap-4">

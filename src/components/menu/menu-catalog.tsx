@@ -9,7 +9,9 @@ type Filter = Category | "Semua";
 
 const filters: Filter[] = ["Semua", ...categories];
 
-export function MenuCatalog() {
+/** stickyTop menyesuaikan tinggi chrome di atasnya: header situs di /menu,
+ *  bar meja di /order. */
+export function MenuCatalog({ stickyTop = "65px" }: { stickyTop?: string }) {
   const [active, setActive] = useState<Filter>("Semua");
   const cart = useCart();
 
@@ -27,7 +29,10 @@ export function MenuCatalog() {
     <div className="pb-28">
       {/* Filter menempel di bawah header supaya kategori tetap terjangkau
           sambil menggulir katalog panjang. */}
-      <div className="sticky top-[65px] z-30 -mx-6 border-b border-line bg-paper/95 px-6 py-3 sm:-mx-10 sm:px-10">
+      <div
+        style={{ top: stickyTop }}
+        className="sticky z-30 -mx-6 border-b border-line bg-paper/95 px-6 py-3 sm:-mx-10 sm:px-10"
+      >
         <ul className="flex gap-2 overflow-x-auto">
           {filters.map((f) => {
             const isActive = f === active;

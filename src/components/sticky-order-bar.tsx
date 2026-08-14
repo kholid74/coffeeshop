@@ -61,7 +61,7 @@ export function StickyOrderBar() {
             type="button"
             aria-label="Tutup"
             onClick={() => setSheetOpen(false)}
-            className="absolute inset-0 bg-ink/40"
+            className="absolute inset-0 bg-scrim/40"
           />
           <div className="relative w-full rounded-t-[16px] border-t border-line bg-paper p-6 pb-8">
             <p className="font-mono text-label uppercase text-ink-soft">Males keluar?</p>
