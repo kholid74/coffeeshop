@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { deliveryPlatforms } from "@/data/shop";
 import { platformMarks } from "@/components/platform-mark";
+import { useCart } from "@/lib/cart";
 
 /**
  * Bar bawah mobile — riset 03 menandainya sebagai titik konversi tertinggi.
@@ -12,6 +13,7 @@ import { platformMarks } from "@/components/platform-mark";
  */
 export function StickyOrderBar() {
   const [sheetOpen, setSheetOpen] = useState(false);
+  const cart = useCart();
 
   useEffect(() => {
     if (!sheetOpen) return;
@@ -21,6 +23,10 @@ export function StickyOrderBar() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [sheetOpen]);
+
+  // Keranjang berisi punya barnya sendiri — dua bar bertumpuk di layar kecil
+  // adalah cara tercepat kehilangan kepercayaan pemesan.
+  if (cart.count > 0) return null;
 
   return (
     <>
