@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { deliveryPlatforms } from "@/data/shop";
+import { platformMarks } from "@/components/platform-mark";
 
 /**
  * Bar bawah mobile — riset 03 menandainya sebagai titik konversi tertinggi.
@@ -61,31 +62,35 @@ export function StickyOrderBar() {
             <h2 className="mt-2 font-display text-h3">Kita anter</h2>
 
             <ul className="mt-5 flex flex-col gap-3">
-              {deliveryPlatforms.map((p) => (
-                <li key={p.name}>
-                  {p.url ? (
-                    <a
-                      href={p.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center justify-between rounded-card border border-line bg-paper-deep px-4 py-3 transition duration-[120ms] ease-tactile active:scale-[0.97]"
-                    >
-                      <span className="font-medium">{p.name}</span>
-                      <span className="font-mono text-label uppercase text-accent-deep">Buka</span>
-                    </a>
-                  ) : (
-                    <div className="flex items-center justify-between rounded-card border border-dashed border-line px-4 py-3 text-ink-soft">
-                      <span className="font-medium">{p.name}</span>
-                      <span className="font-mono text-label uppercase">Demo</span>
-                    </div>
-                  )}
-                </li>
-              ))}
+              {deliveryPlatforms.map((p) => {
+                const Mark = platformMarks[p.name];
+                return (
+                  <li key={p.name}>
+                    {p.url ? (
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center gap-3 rounded-card border border-line bg-paper-deep px-4 py-3 transition duration-[120ms] ease-tactile active:scale-[0.97]"
+                      >
+                        {Mark ? <Mark /> : null}
+                        <span className="font-medium">{p.name}</span>
+                        <span className="ml-auto font-mono text-label uppercase text-accent-deep">Buka</span>
+                      </a>
+                    ) : (
+                      <div className="flex items-center gap-3 rounded-card border border-dashed border-line px-4 py-3 text-ink-soft">
+                        {Mark ? <Mark /> : null}
+                        <span className="font-medium">{p.name}</span>
+                        <span className="ml-auto font-mono text-label uppercase">Demo</span>
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
 
-            <p className="mt-5 text-ink-soft">
-              Situs ini showcase — Kopi Renjana belum punya toko di platform mana pun, jadi tautannya
-              sengaja tidak dibuat.
+            <p className="mt-4 font-mono text-label uppercase text-ink-soft">
+              Belum ada toko di platform mana pun — situs showcase.
             </p>
 
             <button

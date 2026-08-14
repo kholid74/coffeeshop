@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { deliveryPlatforms, schedule, shop } from "@/data/shop";
 import { photos } from "@/data/photos";
+import { platformMarks } from "@/components/platform-mark";
 
 const credits = Object.values(photos)
   .map((p) => p.credit)
@@ -49,23 +50,52 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li className="text-ink-soft">{shop.instagram}</li>
-              {deliveryPlatforms.map((p) => (
-                <li key={p.name} className="flex items-baseline gap-2 text-ink-soft">
-                  <span>{p.name}</span>
-                  <span className="font-mono text-label uppercase">{p.url ? "" : "demo"}</span>
-                </li>
-              ))}
+            </ul>
+
+            <p className="mt-6 font-mono text-label uppercase text-ink-soft">Delivery</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {deliveryPlatforms.map((p) => {
+                const Mark = platformMarks[p.name];
+                const content = (
+                  <>
+                    {Mark ? <Mark /> : null}
+                    <span className="font-mono text-label uppercase">{p.name}</span>
+                  </>
+                );
+                return (
+                  <li key={p.name}>
+                    {p.url ? (
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-2 transition duration-[120ms] ease-tactile hover:border-accent hover:text-accent-deep active:scale-[0.97]"
+                      >
+                        {content}
+                      </a>
+                    ) : (
+                      <span
+                        title="Belum ada toko di platform ini — situs showcase"
+                        className="flex items-center gap-2 rounded-full border border-dashed border-line px-3 py-2 text-ink-soft"
+                      >
+                        {content}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-ink-soft">
+        {/* Fine print. Sengaja kecil dan redup: informasinya wajib ada, tapi bukan
+            yang harus dibaca lebih dulu daripada menu. */}
+        <div className="mt-14 flex flex-wrap items-baseline gap-x-3 gap-y-2 border-t border-line pt-5 text-[11px] leading-relaxed text-ink-soft/70">
           <p>
-            Situs showcase. {shop.name} brand fiktif — menu, harga, alamat, dan jam buka disusun
-            untuk keperluan desain, bukan bisnis yang beroperasi.
+            Situs showcase — {shop.name} brand fiktif, bukan bisnis yang beroperasi.
           </p>
           {credits.length > 0 ? (
-            <p className="font-mono text-label uppercase">
+            <p>
               Foto:{" "}
               {credits.map((c, i) => (
                 <span key={c.author}>
@@ -82,7 +112,7 @@ export function SiteFooter() {
               via Unsplash
             </p>
           ) : null}
-          <p className="font-mono text-label uppercase">
+          <p>
             <Link href="/styleguide" className="underline underline-offset-4">
               Styleguide
             </Link>
