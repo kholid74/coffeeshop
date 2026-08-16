@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans, Fragment_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -28,6 +28,23 @@ export const metadata: Metadata = {
   title: "Kopi Renjana — Kopi serius, suasana santai.",
   description:
     "Specialty coffee buat kamu yang kerja, nongkrong, atau sekadar butuh alasan keluar rumah.",
+  applicationName: "Kopi Renjana",
+  appleWebApp: { capable: true, title: "Kopi Renjana", statusBarStyle: "black-translucent" },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: "/icons/apple-touch-icon.png",
+  },
+};
+
+/** Warna bilah status ikut halaman: kertas di situs, roast di layar meja. */
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F5EFE5" },
+    { media: "(prefers-color-scheme: dark)", color: "#221914" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Kopi Renjana">
+  <!-- Mark: satu biji kopi. Bentuk murni geometri, tanpa teks, supaya tetap terbaca
+       di 48px pada layar home screen dan tak bergantung font apa pun saat dirasterisasi. -->
+  <rect width="512" height="512" rx="112" fill="#2A2019"/>
+  <ellipse cx="256" cy="256" rx="132" ry="168" transform="rotate(-32 256 256)" fill="#C17A3F"/>
+  <path d="M256 104c-46 46-46 258 0 304" stroke="#2A2019" stroke-width="26" stroke-linecap="round"
+        fill="none" transform="rotate(-32 256 256)"/>
+</svg>
