@@ -5,6 +5,15 @@
  */
 export const WHATSAPP_NUMBER = "";
 
+/**
+ * Alamat situs yang ditanam ke QR meja. QR dicetak sekali dan menempel berbulan-bulan,
+ * jadi nilainya harus URL produksi — bukan localhost yang mati begitu dev server berhenti.
+ */
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+/** Jumlah meja yang dicetak QR-nya. */
+export const TABLE_COUNT = 20;
+
 export const shop = {
   name: "Kopi Renjana",
   tagline: "Kopi serius, suasana santai.",

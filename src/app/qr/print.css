@@ -1,0 +1,38 @@
+/* Aturan cetak lembar QR. Kertas itu medium yang berbeda: tanpa hover, tanpa scroll,
+   dan tinta yang sudah keluar tak bisa dibatalkan. */
+
+.qr-code svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media print {
+  /* Warna latar tak ikut tercetak di sebagian besar printer, dan itu justru bagus —
+     QR gelap di atas kertas putih adalah kontras terbaik untuk kamera HP. */
+  .qr-screen-only {
+    display: none !important;
+  }
+
+  .qr-page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .qr-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6mm;
+  }
+
+  .qr-card {
+    /* Jangan sampai satu kartu terbelah dua halaman — QR separuh tak bisa discan. */
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px dashed #b9ab97; /* garis gunting */
+    padding: 6mm 4mm;
+  }
+
+  @page {
+    margin: 10mm;
+  }
+}
