@@ -125,7 +125,13 @@ export default function HomePage() {
           {/* Ukuran kartu sengaja tak seragam — grid tiga kolom mati adalah ciri template. */}
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             <article className="group flex flex-col overflow-hidden rounded-card border border-line bg-paper shadow-card md:col-span-2">
-              <Photo {...photos.crema} sizes="(min-width: 768px) 60vw, 100vw" className="aspect-[16/10] w-full" />
+              <Photo
+                src={featuredMenu[0].image}
+                alt={featuredMenu[0].name}
+                shot={featuredMenu[0].name}
+                sizes="(min-width: 768px) 60vw, 100vw"
+                className="aspect-[16/10] w-full"
+              />
               <div className="flex flex-1 flex-col p-6">
                 {featuredMenu[0].tag ? (
                   <p className="font-mono text-label uppercase text-accent-deep">{featuredMenu[0].tag}</p>
@@ -150,14 +156,23 @@ export default function HomePage() {
               {featuredMenu.slice(1).map((item) => (
                 <li
                   key={item.id}
-                  className="flex flex-1 flex-col rounded-card border border-line bg-paper p-5 shadow-card"
+                  className="flex flex-1 gap-4 rounded-card border border-line bg-paper p-4 shadow-card"
                 >
-                  {item.tag ? (
-                    <p className="font-mono text-label uppercase text-rust">{item.tag}</p>
-                  ) : null}
-                  <h3 className="mt-1.5 font-display text-h3">{item.name}</h3>
-                  <p className="mt-2 text-ink-soft">{item.description}</p>
-                  <span className="mt-auto pt-4 font-mono text-price">{formatRupiah(item.price)}</span>
+                  <Photo
+                    src={item.image}
+                    alt={item.name}
+                    shot={item.name}
+                    sizes="112px"
+                    className="h-24 w-24 shrink-0"
+                  />
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    {item.tag ? (
+                      <p className="font-mono text-label uppercase text-rust">{item.tag}</p>
+                    ) : null}
+                    <h3 className="mt-1 font-display text-h3">{item.name}</h3>
+                    <p className="mt-1.5 text-ink-soft">{item.description}</p>
+                    <span className="mt-auto pt-3 font-mono text-price">{formatRupiah(item.price)}</span>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -270,6 +285,11 @@ export default function HomePage() {
               {...photos.beans}
               sizes="(min-width: 768px) 40vw, 100vw"
               className="aspect-[5/4] w-full md:col-span-5 md:col-start-4"
+            />
+            <Photo
+              {...photos.crema}
+              sizes="(min-width: 768px) 25vw, 100vw"
+              className="aspect-[3/4] w-full md:col-span-3"
             />
           </div>
         </div>

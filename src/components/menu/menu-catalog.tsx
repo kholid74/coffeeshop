@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { categories, menu, type Category } from "@/data/menu";
 import { formatRupiah } from "@/lib/format";
 import { useCart } from "@/lib/cart";
+import { Photo } from "@/components/photo";
 
 type Filter = Category | "Semua";
 
@@ -69,7 +70,15 @@ export function MenuCatalog({ stickyTop = "65px" }: { stickyTop?: string }) {
               {items.map((item) => {
                 const qty = qtyOf(item.id);
                 return (
-                  <li key={item.id} className="flex flex-wrap items-start gap-x-6 gap-y-3 py-6">
+                  <li key={item.id} className="flex flex-wrap items-start gap-x-5 gap-y-3 py-6">
+                    <Photo
+                      src={item.image}
+                      alt={item.name}
+                      shot={item.name}
+                      sizes="112px"
+                      className="h-20 w-20 shrink-0 sm:h-28 sm:w-28"
+                    />
+
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                         <h3 className="font-display text-h3">{item.name}</h3>

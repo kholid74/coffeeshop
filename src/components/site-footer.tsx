@@ -1,11 +1,20 @@
 import Link from "next/link";
 import { deliveryPlatforms, schedule, shop } from "@/data/shop";
 import { photos } from "@/data/photos";
+import { menuPhotoCredits } from "@/data/menu";
 import { platformMarks } from "@/components/platform-mark";
 
-const credits = Object.values(photos)
+/** Fotografer suasana (bertaut) lalu fotografer menu (nama saja), tanpa duplikat. */
+const sceneCredits = Object.values(photos)
   .map((p) => p.credit)
   .filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+const sceneNames = new Set(sceneCredits.map((c) => c.author));
+
+const credits: { author: string; url?: string }[] = [
+  ...sceneCredits,
+  ...menuPhotoCredits.filter((name) => !sceneNames.has(name)).map((author) => ({ author })),
+];
 
 export function SiteFooter() {
   const today = schedule[0];
