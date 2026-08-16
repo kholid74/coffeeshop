@@ -70,7 +70,7 @@ export function MenuCatalog({ stickyTop = "65px" }: { stickyTop?: string }) {
               {items.map((item) => {
                 const qty = qtyOf(item.id);
                 return (
-                  <li key={item.id} className="flex flex-wrap items-start gap-x-5 gap-y-3 py-6">
+                  <li key={item.id} className="flex items-start gap-4 py-6 sm:gap-5">
                     <Photo
                       src={item.image}
                       alt={item.name}
@@ -79,7 +79,10 @@ export function MenuCatalog({ stickyTop = "65px" }: { stickyTop?: string }) {
                       className="h-20 w-20 shrink-0 sm:h-28 sm:w-28"
                     />
 
-                    <div className="min-w-0 flex-1">
+                    {/* Harga & tombol tinggal di barisnya sendiri. Sebelumnya mereka berbagi
+                        baris dengan judul yang boleh menyusut, jadi di layar sempit keduanya
+                        saling tindih alih-alih membungkus. */}
+                    <div className="flex min-w-0 flex-1 flex-col">
                       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                         <h3 className="font-display text-h3">{item.name}</h3>
                         {item.tag ? (
@@ -87,40 +90,40 @@ export function MenuCatalog({ stickyTop = "65px" }: { stickyTop?: string }) {
                         ) : null}
                       </div>
                       <p className="mt-2 max-w-prose text-ink-soft">{item.description}</p>
-                    </div>
 
-                    <div className="flex items-center gap-4">
-                      <span className="font-mono text-price">{formatRupiah(item.price)}</span>
+                      <div className="mt-3 flex items-center gap-4">
+                        <span className="font-mono text-price">{formatRupiah(item.price)}</span>
 
-                      {qty === 0 ? (
-                        <button
-                          type="button"
-                          onClick={() => cart.add(item.id)}
-                          className="rounded-card bg-accent px-4 py-2 font-mono text-label uppercase text-ink transition duration-[120ms] ease-tactile active:scale-[0.97]"
-                        >
-                          Pesan
-                        </button>
-                      ) : (
-                        <span className="flex items-center gap-2">
+                        {qty === 0 ? (
                           <button
                             type="button"
-                            aria-label={`Kurangi ${item.name}`}
-                            onClick={() => cart.setQty(item.id, qty - 1)}
-                            className="h-9 w-9 rounded-card border border-line font-mono transition duration-[120ms] ease-tactile active:scale-[0.97]"
-                          >
-                            −
-                          </button>
-                          <span className="w-6 text-center font-mono text-price">{qty}</span>
-                          <button
-                            type="button"
-                            aria-label={`Tambah ${item.name}`}
                             onClick={() => cart.add(item.id)}
-                            className="h-9 w-9 rounded-card border border-line font-mono transition duration-[120ms] ease-tactile active:scale-[0.97]"
+                            className="ml-auto rounded-card bg-accent px-4 py-2 font-mono text-label uppercase text-ink transition duration-[120ms] ease-tactile active:scale-[0.97]"
                           >
-                            +
+                            Pesan
                           </button>
-                        </span>
-                      )}
+                        ) : (
+                          <span className="ml-auto flex items-center gap-2">
+                            <button
+                              type="button"
+                              aria-label={`Kurangi ${item.name}`}
+                              onClick={() => cart.setQty(item.id, qty - 1)}
+                              className="h-9 w-9 rounded-card border border-line font-mono transition duration-[120ms] ease-tactile active:scale-[0.97]"
+                            >
+                              −
+                            </button>
+                            <span className="w-6 text-center font-mono text-price">{qty}</span>
+                            <button
+                              type="button"
+                              aria-label={`Tambah ${item.name}`}
+                              onClick={() => cart.add(item.id)}
+                              className="h-9 w-9 rounded-card border border-line font-mono transition duration-[120ms] ease-tactile active:scale-[0.97]"
+                            >
+                              +
+                            </button>
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </li>
                 );
