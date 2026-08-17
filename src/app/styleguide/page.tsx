@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 const coreSwatches = [
   { name: "Espresso", hex: "#2A2019", role: "Teks utama (ink)", chip: "bg-ink" },
-  { name: "Coffee", hex: "#6F4E37", role: "Teks & tombol sekunder", chip: "bg-[#6F4E37]" },
+  { name: "Coffee", hex: "#6F4E37", role: "Teks & tombol sekunder", chip: "bg-coffee" },
   { name: "Toffee", hex: "#C17A3F", role: "Aksen tunggal — CTA, link", chip: "bg-accent" },
   { name: "Cream", hex: "#F5EFE5", role: "Background utama (paper)", chip: "bg-paper" },
   { name: "Terracotta", hex: "#B0532F", role: "Tag seasonal", chip: "bg-rust" },
@@ -187,7 +187,7 @@ export default function StyleguidePage() {
             </button>
             <button
               type="button"
-              className="rounded-card border border-ink px-6 py-3 font-medium text-ink transition duration-[120ms] ease-tactile hover:bg-ink hover:text-paper active:scale-[0.97]"
+              className="rounded-card border border-coffee text-coffee px-6 py-3 font-medium text-ink transition duration-[120ms] ease-tactile hover:bg-coffee hover:text-paper active:scale-[0.97]"
             >
               Lihat Menu
             </button>

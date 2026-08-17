@@ -10,9 +10,13 @@ type Filter = Category | "Semua";
 
 const filters: Filter[] = ["Semua", ...categories];
 
-/** stickyTop menyesuaikan tinggi chrome di atasnya: header situs di /menu,
- *  bar meja di /order. */
-export function MenuCatalog({ stickyTop = "65px" }: { stickyTop?: string }) {
+/**
+ * Filter menempel tepat di bawah chrome yang ada di atasnya, dan tiap halaman
+ * mengumumkan tingginya sendiri lewat --sticky-offset. Sebelumnya angkanya
+ * dititipkan lewat prop, jadi mengubah padding header diam-diam merusak
+ * penjajaran di sini.
+ */
+export function MenuCatalog() {
   const [active, setActive] = useState<Filter>("Semua");
   const cart = useCart();
 
@@ -30,10 +34,7 @@ export function MenuCatalog({ stickyTop = "65px" }: { stickyTop?: string }) {
     <div className="pb-28">
       {/* Filter menempel di bawah header supaya kategori tetap terjangkau
           sambil menggulir katalog panjang. */}
-      <div
-        style={{ top: stickyTop }}
-        className="sticky z-30 -mx-6 border-b border-line bg-paper/95 px-6 py-3 sm:-mx-10 sm:px-10"
-      >
+      <div className="sticky top-[var(--sticky-offset,0px)] z-30 -mx-6 border-b border-line bg-paper/95 px-6 py-3 sm:-mx-10 sm:px-10">
         <ul className="flex gap-2 overflow-x-auto">
           {filters.map((f) => {
             const isActive = f === active;

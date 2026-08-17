@@ -13,9 +13,11 @@ import { shop } from "@/data/shop";
 export function OrderScreen({ table }: { table: string }) {
   return (
     <CartProvider table={table}>
-      <div className="mx-auto w-full max-w-2xl px-6 sm:px-8">
-        <header className="sticky top-0 z-40 -mx-6 border-b border-line bg-paper/95 px-6 py-4 sm:-mx-8 sm:px-8">
-          <div className="flex items-baseline justify-between gap-4">
+      {/* Chrome halaman meja lebih tinggi dari kaki masthead — offset-nya
+          diumumkan di sini supaya filter menu menempel tepat di bawahnya. */}
+      <div className="mx-auto w-full max-w-2xl px-6 [--sticky-offset:4.25rem] sm:px-8">
+        <header className="sticky top-0 z-40 -mx-6 flex h-[var(--sticky-offset)] items-center border-b border-line bg-paper/95 px-6 sm:-mx-8 sm:px-8">
+          <div className="flex w-full items-baseline justify-between gap-4">
             <span className="font-display text-h3">{shop.name}</span>
             <span className="rounded-full border border-line px-3 py-1 font-mono text-label uppercase text-ink-soft">
               Meja {table}
@@ -30,7 +32,7 @@ export function OrderScreen({ table }: { table: string }) {
             pesanan datang — tidak perlu bayar di muka.
           </p>
 
-          <MenuCatalog stickyTop="65px" />
+          <MenuCatalog />
         </div>
       </div>
 

@@ -12,19 +12,23 @@ const levelColor: Record<1 | 2 | 3, string> = {
   3: "bg-rust",
 };
 
+/**
+ * Eyebrow opsional dan sengaja jarang. Kalau tiap section berlabel, labelnya
+ * berhenti berarti — pakai hanya saat judulnya sendiri tak mengumumkan isinya.
+ */
 function SectionHeading({
   eyebrow,
   title,
   children,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   children?: React.ReactNode;
 }) {
   return (
     <div className="max-w-2xl">
-      <p className="font-mono text-label uppercase text-ink-soft">{eyebrow}</p>
-      <h2 className="mt-3 font-display text-display-2">{title}</h2>
+      {eyebrow ? <p className="font-mono text-label uppercase text-ink-soft">{eyebrow}</p> : null}
+      <h2 className={`font-display text-display-2 ${eyebrow ? "mt-3" : ""}`}>{title}</h2>
       {children ? <div className="mt-4 text-body-lg text-ink-soft">{children}</div> : null}
     </div>
   );
@@ -52,7 +56,7 @@ export default function HomePage() {
               </Link>
               <Link
                 href="#kerja"
-                className="rounded-card border border-ink px-6 py-3 font-medium transition duration-[120ms] ease-tactile hover:bg-ink hover:text-paper active:scale-[0.97]"
+                className="rounded-card border border-coffee text-coffee px-6 py-3 font-medium transition duration-[120ms] ease-tactile hover:bg-coffee hover:text-paper active:scale-[0.97]"
               >
                 Bisa kerja di sini?
               </Link>
@@ -88,8 +92,7 @@ export default function HomePage() {
             <Photo {...photos.hands} sizes="(min-width: 768px) 30vw, 100vw" className="aspect-[3/4] w-full" />
           </div>
           <div className="md:col-span-7 md:col-start-6">
-            <p className="font-mono text-label uppercase text-ink-soft">Cerita</p>
-            <h2 className="mt-3 font-display text-display-2">
+            <h2 className="font-display text-display-2">
               Renjana dimulai dari satu mesin espresso secondhand di garasi.
             </h2>
             <div className="mt-6 flex flex-col gap-4 text-body-lg text-ink-soft">
@@ -181,11 +184,11 @@ export default function HomePage() {
       </section>
 
       {/* Work-friendly */}
-      <section id="kerja" className="scroll-mt-20 border-t border-line">
+      <section id="kerja" className="scroll-mt-[var(--nav-h)] border-t border-line">
         <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:px-10 md:py-28">
           <div className="grid gap-12 md:grid-cols-12">
             <div className="md:col-span-6">
-              <SectionHeading eyebrow="Work-friendly" title="Boleh kerja di sini. Serius.">
+              <SectionHeading title="Boleh kerja di sini. Serius.">
                 <p>
                   WiFi 100 Mbps, colokan tiap meja, area quiet buat kamu yang lagi ngejar deadline.
                   Area depan buat ngobrol, biar nggak saling ganggu.
@@ -261,9 +264,9 @@ export default function HomePage() {
       </section>
 
       {/* Ambience */}
-      <section className="border-t border-line bg-paper-deep">
+      <section id="suasana" className="scroll-mt-[var(--nav-h)] border-t border-line bg-paper-deep">
         <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:px-10 md:py-28">
-          <SectionHeading eyebrow="Suasana" title="Begini aslinya, tanpa filter tebal.">
+          <SectionHeading title="Begini aslinya, tanpa filter tebal.">
             <p>
               Foto diambil di jam buka biasa. Kalau meja terlihat berantakan, memang begitu — orang
               baru selesai kerja di situ.
@@ -296,11 +299,11 @@ export default function HomePage() {
       </section>
 
       {/* Lokasi & jam */}
-      <section id="lokasi" className="scroll-mt-20 border-t border-line">
+      <section id="lokasi" className="scroll-mt-[var(--nav-h)] border-t border-line">
         <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:px-10 md:py-28">
           <div className="grid gap-12 md:grid-cols-12">
             <div className="md:col-span-7">
-              <SectionHeading eyebrow="Lokasi" title="Gang kecil setelah apotek." />
+              <SectionHeading title="Gang kecil setelah apotek." />
               <LocationMap className="mt-8 w-full rounded-card border border-line" />
               <p className="mt-4 text-ink-soft">
                 Peta digambar tangan supaya patokannya jelas: dari Jl. Cimanuk, masuk gang tepat
@@ -349,7 +352,7 @@ export default function HomePage() {
                 href={playlist.spotifyUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-8 inline-block rounded-card border border-ink px-6 py-3 font-medium transition duration-[120ms] ease-tactile hover:bg-ink hover:text-paper active:scale-[0.97]"
+                className="mt-8 inline-block rounded-card border border-coffee text-coffee px-6 py-3 font-medium transition duration-[120ms] ease-tactile hover:bg-coffee hover:text-paper active:scale-[0.97]"
               >
                 Dengar di Spotify
               </a>

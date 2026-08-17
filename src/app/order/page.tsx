@@ -42,7 +42,7 @@ export default async function OrderPage({ searchParams }: PageProps<"/order">) {
             </Link>
             <Link
               href="/menu"
-              className="rounded-card border border-ink px-6 py-3 text-center font-medium transition duration-[120ms] ease-tactile active:scale-[0.97]"
+              className="rounded-card border border-coffee text-coffee px-6 py-3 text-center font-medium transition duration-[120ms] ease-tactile active:scale-[0.97]"
             >
               Lihat menu buat pickup
             </Link>

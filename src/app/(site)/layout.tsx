@@ -12,7 +12,8 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
     <CartProvider>
       <SiteHeader />
-      <main className="flex-1">{children}</main>
+      {/* Elemen sticky di dalam halaman menempel di bawah kaki masthead. */}
+      <main className="flex-1 [--sticky-offset:var(--nav-h)]">{children}</main>
       <SiteFooter />
       <StickyOrderBar />
     </CartProvider>

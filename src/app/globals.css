@@ -8,6 +8,9 @@
   --color-paper-deep: #ede4d3;
   --color-ink: #2a2019;
   --color-ink-soft: #5c4a3a;
+  /* Riset 08 menugaskan Coffee untuk tombol sekunder. Tanpa token ini warna
+     tersebut cuma hidup sebagai hex lepas di styleguide. */
+  --color-coffee: #6f4e37;
   --color-line: #d9ccb8;
   --color-accent: #c17a3f;
   --color-accent-deep: #9a5b2a;
@@ -47,6 +50,11 @@
 
   /* Motion taktil — terasa "ditekan", bukan mengambang. */
   --ease-tactile: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Tinggi kaki masthead yang menempel. Satu angka dipakai dua pihak: nav
+     mengambil tingginya dari sini, dan elemen sticky di dalam halaman memakainya
+     sebagai offset — jadi keduanya tak pernah saling menutup. */
+  --nav-h: 2.75rem;
 }
 
 @theme inline {
@@ -66,6 +74,13 @@
   --color-line: #3a2c22;
   --color-scrim: #120c09;
   --color-focus: #c17a3f; /* ≈ 5:1 di atas roast bg */
+}
+
+/* clip, bukan hidden — hidden pada elemen akar mematikan position: sticky
+   di dalamnya, dan header serta filter menu bergantung padanya. */
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
