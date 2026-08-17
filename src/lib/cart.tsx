@@ -1,24 +1,11 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
-import { menu, type MenuItem } from "@/data/menu";
+import { createContext, useContext, useMemo, useSyncExternalStore, type ReactNode } from "react";
+import { menu } from "@/data/menu";
+import * as store from "@/lib/cart-store";
+import type { CartItem, CartLine, OrderContext } from "@/lib/cart-types";
 
-const STORAGE_KEY = "renjana-cart-v1";
-
-export type CartLine = { id: string; qty: number };
-
-export type CartItem = { item: MenuItem; qty: number; subtotal: number };
-
-/** Konteks pesan. Sama-sama satu keranjang; yang berbeda hanya cara pesanan diambil. */
-export type OrderContext = { kind: "pickup" } | { kind: "dinein"; table: string };
+export type { CartItem, CartLine, OrderContext } from "@/lib/cart-types";
 
 type CartState = {
   lines: CartLine[];
@@ -38,77 +25,20 @@ type CartState = {
 
 const CartContext = createContext<CartState | null>(null);
 
-type Persisted = { lines: CartLine[]; customerName: string; pickupTime: string };
-
-function readStorage(): Persisted | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<Persisted>;
-    if (!Array.isArray(parsed.lines)) return null;
-    return {
-      lines: parsed.lines.filter((l) => typeof l?.id === "string" && typeof l?.qty === "number"),
-      customerName: typeof parsed.customerName === "string" ? parsed.customerName : "",
-      pickupTime: typeof parsed.pickupTime === "string" ? parsed.pickupTime : "",
-    };
-  } catch {
-    // Storage rusak atau diblokir — keranjang kosong lebih baik daripada halaman mati.
-    return null;
-  }
-}
-
+/**
+ * Provider tipis. Isi keranjang hidup di cart-store (di luar React) supaya
+ * localStorage terbaca tanpa efek; yang ditambahkan provider hanyalah konteks
+ * pesanan — nomor meja datang dari URL, bukan dari storage.
+ */
 export function CartProvider({ children, table }: { children: ReactNode; table?: string }) {
-  const [lines, setLines] = useState<CartLine[]>([]);
-  const [customerName, setCustomerName] = useState("");
-  const [pickupTime, setPickupTime] = useState("");
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    const stored = readStorage();
-    if (stored) {
-      setLines(stored.lines);
-      setCustomerName(stored.customerName);
-      setPickupTime(stored.pickupTime);
-    }
-    setHydrated(true);
-  }, []);
-
-  // Tulis hanya setelah hidrasi, supaya state kosong awal tak menimpa isi keranjang.
-  useEffect(() => {
-    if (!hydrated) return;
-    try {
-      window.localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify({ lines, customerName, pickupTime } satisfies Persisted),
-      );
-    } catch {
-      // Mode privat memblokir penulisan — keranjang tetap jalan selama sesi ini.
-    }
-  }, [lines, customerName, pickupTime, hydrated]);
-
-  const add = useCallback((id: string) => {
-    setLines((prev) => {
-      const found = prev.find((l) => l.id === id);
-      if (found) return prev.map((l) => (l.id === id ? { ...l, qty: l.qty + 1 } : l));
-      return [...prev, { id, qty: 1 }];
-    });
-  }, []);
-
-  const setQty = useCallback((id: string, qty: number) => {
-    setLines((prev) =>
-      qty <= 0 ? prev.filter((l) => l.id !== id) : prev.map((l) => (l.id === id ? { ...l, qty } : l)),
-    );
-  }, []);
-
-  const remove = useCallback((id: string) => {
-    setLines((prev) => prev.filter((l) => l.id !== id));
-  }, []);
-
-  const clear = useCallback(() => setLines([]), []);
+  const snapshot = useSyncExternalStore(
+    store.subscribe,
+    store.getSnapshot,
+    store.getServerSnapshot,
+  );
 
   const value = useMemo<CartState>(() => {
-    const items = lines
+    const items = snapshot.lines
       .map((line) => {
         const item = menu.find((m) => m.id === line.id);
         return item ? { item, qty: line.qty, subtotal: item.price * line.qty } : null;
@@ -116,21 +46,21 @@ export function CartProvider({ children, table }: { children: ReactNode; table?:
       .filter((i): i is CartItem => i !== null);
 
     return {
-      lines,
+      lines: snapshot.lines,
       items,
       count: items.reduce((sum, i) => sum + i.qty, 0),
       total: items.reduce((sum, i) => sum + i.subtotal, 0),
       context: table ? { kind: "dinein", table } : { kind: "pickup" },
-      customerName,
-      pickupTime,
-      add,
-      setQty,
-      remove,
-      clear,
-      setCustomerName,
-      setPickupTime,
+      customerName: snapshot.customerName,
+      pickupTime: snapshot.pickupTime,
+      add: store.addLine,
+      setQty: store.setLineQty,
+      remove: store.removeLine,
+      clear: store.clearLines,
+      setCustomerName: store.setCustomerName,
+      setPickupTime: store.setPickupTime,
     };
-  }, [lines, table, customerName, pickupTime, add, setQty, remove, clear]);
+  }, [snapshot, table]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
