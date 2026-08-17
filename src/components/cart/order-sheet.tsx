@@ -115,7 +115,7 @@ export function OrderSheet({ open, onClose }: { open: boolean; onClose: () => vo
                   value={cart.customerName}
                   onChange={(e) => cart.setCustomerName(e.target.value)}
                   placeholder="Buat dipanggil barista"
-                  className="rounded-card border border-line bg-paper-deep px-3 py-2.5 outline-none focus:border-accent"
+                  className="rounded-card border border-line bg-paper-deep px-3 py-2.5 focus:border-accent"
                 />
               </label>
 
@@ -126,7 +126,7 @@ export function OrderSheet({ open, onClose }: { open: boolean; onClose: () => vo
                     type="time"
                     value={cart.pickupTime}
                     onChange={(e) => cart.setPickupTime(e.target.value)}
-                    className="rounded-card border border-line bg-paper-deep px-3 py-2.5 outline-none focus:border-accent"
+                    className="rounded-card border border-line bg-paper-deep px-3 py-2.5 focus:border-accent"
                   />
                 </label>
               ) : null}

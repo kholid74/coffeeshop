@@ -68,12 +68,12 @@ function Section({
 }) {
   return (
     <section className="border-t border-line pt-8">
-      <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
+      {/* Nomor selalu di atas judul, satu kolom. Varian tag-kiri/judul-kanan
+          terbaca sebagai editorial template, bukan spec yang ditulis orang. */}
+      <div className="mb-8">
         <span className="font-mono text-label uppercase text-ink-soft">{no}</span>
-        <div>
-          <h2 className="font-display text-display-2">{title}</h2>
-          {note ? <p className="mt-2 max-w-prose text-ink-soft">{note}</p> : null}
-        </div>
+        <h2 className="mt-2 font-display text-display-2">{title}</h2>
+        {note ? <p className="mt-2 max-w-prose text-ink-soft">{note}</p> : null}
       </div>
       {children}
     </section>

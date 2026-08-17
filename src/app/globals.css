@@ -16,6 +16,9 @@
   /* Lapisan gelap di balik modal. Dipisah dari --color-ink karena di roast mode
      ink berubah jadi terang, sementara scrim harus tetap menggelapkan. */
   --color-scrim: #2a2019;
+  /* Ring fokus keyboard. Accent-deep di atas cream ≈ 4.7:1; di roast mode nilainya
+     ditukar ke accent karena accent-deep cuma 3.2:1 di latar gelap. */
+  --color-focus: #9a5b2a;
 
   /* Type ramp. Ukuran fluid antara batas bawah & atas riset 08. */
   --text-display-1: clamp(3.5rem, 4vw + 2rem, 5.5rem);
@@ -62,6 +65,7 @@
   --color-ink-soft: #b8a88f;
   --color-line: #3a2c22;
   --color-scrim: #120c09;
+  --color-focus: #c17a3f; /* ≈ 5:1 di atas roast bg */
 }
 
 body {
@@ -75,6 +79,15 @@ body {
 ::selection {
   background-color: var(--color-accent);
   color: var(--color-paper);
+}
+
+/* Satu ring untuk semua elemen fokusable. Aturan dasar, bukan utility per komponen —
+   supaya elemen baru ikut terlindungi tanpa harus diingat.
+   Tak pernah ditransisikan: ring yang memudar berarti pengguna keyboard tak punya
+   penanda di awal transisi. */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 /* Butiran kertas — noise SVG halus, bukan gradient (riset 08 §4). */
