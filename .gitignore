@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# research pribadi (ekspor Notion) — tidak dipublikasikan
+/research
