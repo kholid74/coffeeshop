@@ -29,7 +29,7 @@ Repo: https://github.com/kholid74/coffeeshop
 **Dependensi runtime cuma tiga**: `next`, `react`, `react-dom`, plus `qrcode`. Tidak ada
 UI library, tidak ada state manager, tidak ada CMS, tidak ada SDK analitik.
 
-Ukuran: ~2.660 baris TypeScript/TSX di `src/`. Aset gambar 2,9 MB
+Ukuran: ~2.970 baris TypeScript/TSX di `src/`, 16 komponen. Aset gambar 2,9 MB
 (menu 1,3 MB · suasana 1,6 MB · ikon 52 KB).
 
 ### Kenapa tanpa library UI
@@ -203,7 +203,13 @@ Tiga file typed, satu sumber kebenaran, tanpa CMS:
 
 ### Server vs client
 
-7 komponen client, sisanya server. Yang `"use client"`:
+7 komponen client dari 16, sisanya server. Semua komponen ornamen —
+`dinkus`, `cut-v60`, `cut-cassette`, `facility-icon`, `platform-mark`,
+`location-map` — adalah **SVG inline server-rendered** dengan `currentColor`,
+bukan aset raster. Artinya nol permintaan jaringan, dan semuanya ikut berganti
+warna sendiri di roast mode.
+
+Yang `"use client"`:
 
 ```
 cart/cart-bar.tsx · cart/order-sheet.tsx · menu/menu-catalog.tsx
@@ -309,7 +315,53 @@ cukup menimpa nilai tokennya. **Nol komponen yang perlu tahu** dark mode itu ada
 ```
 
 `--color-scrim` dipisah dari `--color-ink` justru karena ini: di roast mode `ink`
-berubah jadi terang, sementara scrim harus tetap menggelapkan.
+berubah jadi terang, sementara scrim harus tetap menggelapkan. `--color-on-accent`
+ada karena alasan yang sama — lihat §6.
+
+### Aksen — kosakata bengkel cetak
+
+Strukturnya sudah koran; aksennya memperpanjang komitmen itu, bukan menambah
+gagasan kedua. Tiap bagian mendapat **perangkat yang berbeda jenisnya**, bukan satu
+motif yang diulang: ornamen di mana-mana adalah cara ornamen berhenti berarti —
+argumen yang sama yang dulu memangkas eyebrow.
+
+| Lokasi | Aksen | Jenis |
+|---|---|---|
+| Masthead | Rule ganda + misregistrasi 2px pada wordmark | CSS |
+| Hero | 4 badge ikon fasilitas | Ikonografi |
+| Cerita | Drop cap + dinkus tiga biji kopi | Tipografi |
+| Preview menu | Rule ganda | Struktur |
+| Bisa kerja | 6 badge ikon fasilitas | Ikonografi |
+| Suasana | Kredit fotografer per foto, mono | Caption editorial |
+| Lokasi | Ikon pin · jam · parkir di kolom kanan | Ikonografi |
+| Playlist | Cut kaset | Ilustrasi |
+| Menu (`/menu`) | Cut V60 di kepala halaman | Ilustrasi |
+| Footer | Dinkus | Tipografi |
+
+**Misregistrasi dipakai tepat satu kali** — plat aksen meleset 2px dari plat tinta,
+seperti cetak dua warna yang platnya tak presisi. Kalau menyebar, ia berhenti
+terbaca sebagai cetakan dan mulai terbaca sebagai bug rendering.
+
+**Badge ikon adalah utang riset, bukan hiasan.** Riset 02 §1 meminta "blok
+Work-Friendly dengan 4–6 badge ikon yang langsung terlihat di atas lipatan";
+fasilitasnya sejak awal cuma daftar teks.
+
+Dua tempat sengaja tidak diberi aksen baru. Peta sudah punya panah utara dan bar
+skala, jadi mawar kompas hanya akan menyesakkan — yang polos adalah kolom
+alamatnya, dan itu yang diberi ikon. Empat foto besar juga tidak sepi; yang kosong
+adalah ruang di bawahnya, dan itu yang diisi kredit.
+
+**Arsiran woodcut dicoba dan dibuang.** Cut V60 awalnya dirancang berarsir. Pada
+ukuran terpasang, arsirannya terbaca sebagai motif pada permukaan corong dan
+sebagai goresan pada badan server — bukan sebagai bayangan. Garis bersih juga
+lebih jujur: `LocationMap`, mark delivery, dan dinkus semuanya SVG garis tipis,
+jadi woodcut akan menjadi bahasa visual keempat. Alasannya dicatat di
+`cut-v60.tsx` supaya tak dicoba ulang tanpa tahu.
+
+Aturan yang lahir dari iterasi itu: **ikon yang berhasil punya 2–4 elemen dengan
+siluet tegas.** Ikon meja komunal dan non-smoking masing-masing butuh tiga
+percobaan sebelum turun ke jumlah itu; lima elemen menyatu jadi gumpalan pada
+20px, dan ukuran ikon dinaikkan ke 24px.
 
 ### Keputusan anti-slop
 
@@ -337,6 +389,33 @@ Semua ini pilihan sadar untuk menghindari tampilan situs-yang-dibuat-generator:
   yang memudar berarti pengguna keyboard tidak punya penanda di awal transisi.
 - **Kontras ring dihitung, bukan ditebak**: `accent-deep` ≈ 4,7:1 di atas cream, tapi
   cuma ≈ 3,2:1 di atas roast — jadi di roast mode tokennya ditukar ke `accent` (≈ 5:1).
+
+### Tiga kegagalan kontras yang pernah lolos
+
+Dokumen ini sebelumnya menulis "kontras dihitung, bukan ditebak". Untuk ring fokus
+itu benar. Untuk tiga pasangan lain **tidak** — ketiganya tak pernah diukur, dan
+ketiganya gagal. Ditemukan saat memverifikasi palet kandidat, lalu diperbaiki
+(commit `3367ed9`):
+
+| Token di roast | Sebelum | Sekarang | Dipakai sebagai |
+|---|---|---|---|
+| `accent-deep` | **3,21:1** | 5,99:1 | teks tag menu di `/order` |
+| `coffee` | **2,32:1** | 5,48:1 | teks + border tombol sekunder |
+| `ink` di atas `accent` | **2,82:1** | 4,64:1 | teks semua tombol utama |
+
+Akarnya satu dan patut diingat: **tema roast menimpa sebagian token, dan token yang
+tidak ikut ditimpa mewarisi nilai tema terang.** Yang ketiga paling halus — komponen
+menulis `text-ink` di atas `bg-accent`, yang benar selama `ink` gelap; begitu roast
+membalik `ink` jadi krem sementara `accent` tetap toffee terang, pasangannya
+terbalik menjadi krem-di-atas-toffee.
+
+Perbaikannya token `--color-on-accent`: warna teks untuk permukaan aksen kini
+dinyatakan terpisah dari tinta badan, jadi ia ikut berpindah bersama tema alih-alih
+diseret olehnya. Dua belas titik panggil berubah; tema terang tampil identik.
+
+**Pelajaran yang berlaku ke depan:** tiap token baru yang dipakai sebagai teks harus
+punya nilai roast-nya sendiri, atau diuji terhadap latar roast. Nilai di setiap
+komentar `globals.css` adalah hasil hitungan, bukan perkiraan.
 - `prefers-reduced-motion: reduce` meruntuhkan semua animasi dan transisi.
 - Tabel keramaian memakai `<th scope="col">` / `<th scope="row">` yang benar.
 - SVG peta: `role="img"` + `aria-labelledby` ke `<title>` dan `<desc>`.
@@ -357,6 +436,7 @@ Belum diaudit dengan screen reader sungguhan — lihat §8.
 | `npx eslint .` | ✅ Nol issue |
 | TypeScript strict | ✅ Nol `any`, nol `@ts-ignore` |
 | Audit anti-slop | 0 critical · 0 major · 4 minor |
+| Kontras WCAG AA | ✅ Lolos — 3 kegagalan lama diperbaiki, lihat §6 |
 | Test otomatis | ❌ Tidak ada |
 
 ---
@@ -385,6 +465,7 @@ Ditulis terang-terangan supaya reviewer tidak perlu menemukannya sendiri.
 | **Tombol "Pesan" di beranda** | Masih menaut ke `/menu`, belum menambah ke keranjang — kartunya server component. |
 | **Test otomatis** | Nol. Verifikasi selama ini manual + build + lint. |
 | **Audit screen reader** | Markup-nya sudah disiapkan, tapi belum dijalankan dengan VoiceOver/NVDA sungguhan. |
+| **Aksen di layar sempit** | Semua aksen diverifikasi di desktop saja. Cut V60 dan cut kaset disembunyikan di bawah `sm`; badge ikon, drop cap, dan kredit foto ikut tampil di mobile dan belum dilihat langsung. |
 
 ### 4 minor dari audit
 
@@ -452,6 +533,8 @@ jadi "Kirim via WhatsApp" di kedua konteks, tanpa perubahan lain.
 |---|---|
 | `/` | Arah visual, hierarki, ritme section |
 | `/#delivery` | Deret platform satu tinta di atas footer |
+| `/#kerja` | Badge ikon fasilitas — utang riset 02 yang akhirnya dibayar |
+| `/menu` | Cut V60 di kepala halaman |
 | `/menu` | Katalog, filter menempel, keranjang, sheet pesanan |
 | `/order?table=12` | Roast mode, konteks dine-in |
 | `/order` | Penanganan QR tak terbaca |
