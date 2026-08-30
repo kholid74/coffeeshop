@@ -20,7 +20,7 @@ export function CartBar() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="flex w-full items-center gap-4 rounded-card bg-accent px-5 py-3 text-ink transition duration-[120ms] ease-tactile active:scale-[0.97]"
+            className="flex w-full items-center gap-4 rounded-card bg-accent px-5 py-3 text-on-accent transition duration-[120ms] ease-tactile active:scale-[0.97]"
           >
             <span className="font-mono text-label uppercase">
               {cart.count} item

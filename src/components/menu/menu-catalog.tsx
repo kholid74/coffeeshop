@@ -99,7 +99,7 @@ export function MenuCatalog() {
                           <button
                             type="button"
                             onClick={() => cart.add(item.id)}
-                            className="ml-auto rounded-card bg-accent px-4 py-2 font-mono text-label uppercase text-ink transition duration-[120ms] ease-tactile active:scale-[0.97]"
+                            className="ml-auto rounded-card bg-accent px-4 py-2 font-mono text-label uppercase text-on-accent transition duration-[120ms] ease-tactile active:scale-[0.97]"
                           >
                             Pesan
                           </button>

@@ -36,7 +36,7 @@ export default async function OrderPage({ searchParams }: PageProps<"/order">) {
           <div className="mt-8 flex flex-col gap-3">
             <Link
               href="/order?table=12"
-              className="rounded-card bg-accent px-6 py-3 text-center font-medium text-ink transition duration-[120ms] ease-tactile active:scale-[0.97]"
+              className="rounded-card bg-accent px-6 py-3 text-center font-medium text-on-accent transition duration-[120ms] ease-tactile active:scale-[0.97]"
             >
               Coba sebagai meja 12
             </Link>

@@ -181,7 +181,7 @@ export default function StyleguidePage() {
           <div className="flex flex-wrap items-center gap-4">
             <button
               type="button"
-              className="rounded-card bg-accent px-6 py-3 font-medium text-ink shadow-card transition duration-[120ms] ease-tactile hover:bg-accent-deep hover:text-paper active:scale-[0.97]"
+              className="rounded-card bg-accent px-6 py-3 font-medium text-on-accent shadow-card transition duration-[120ms] ease-tactile hover:bg-accent-deep hover:text-paper active:scale-[0.97]"
             >
               Pesan Sekarang
             </button>
@@ -228,7 +228,7 @@ export default function StyleguidePage() {
                 <span className="font-mono text-price">Rp28.000</span>
                 <button
                   type="button"
-                  className="rounded-card bg-accent px-4 py-2 font-mono text-label uppercase text-ink transition duration-[120ms] ease-tactile active:scale-[0.97]"
+                  className="rounded-card bg-accent px-4 py-2 font-mono text-label uppercase text-on-accent transition duration-[120ms] ease-tactile active:scale-[0.97]"
                 >
                   Pesan
                 </button>
@@ -284,7 +284,7 @@ export default function StyleguidePage() {
             </div>
             <button
               type="button"
-              className="mt-6 w-full rounded-card bg-accent px-6 py-3 font-medium text-ink transition duration-[120ms] ease-tactile active:scale-[0.97]"
+              className="mt-6 w-full rounded-card bg-accent px-6 py-3 font-medium text-on-accent transition duration-[120ms] ease-tactile active:scale-[0.97]"
             >
               Kirim Pesanan
             </button>

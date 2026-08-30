@@ -23,7 +23,7 @@ export function StickyOrderBar() {
       <div className="flex items-stretch gap-2 px-4 py-3">
         <Link
           href="/menu"
-          className="flex-1 rounded-card bg-accent px-4 py-3 text-center font-medium text-ink transition duration-[120ms] ease-tactile active:scale-[0.97]"
+          className="flex-1 rounded-card bg-accent px-4 py-3 text-center font-medium text-on-accent transition duration-[120ms] ease-tactile active:scale-[0.97]"
         >
           Pesan via WhatsApp
         </Link>

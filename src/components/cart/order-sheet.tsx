@@ -144,7 +144,7 @@ export function OrderSheet({ open, onClose }: { open: boolean; onClose: () => vo
                   href={waUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-card bg-accent px-6 py-3 text-center font-medium text-ink transition duration-[120ms] ease-tactile active:scale-[0.97]"
+                  className="rounded-card bg-accent px-6 py-3 text-center font-medium text-on-accent transition duration-[120ms] ease-tactile active:scale-[0.97]"
                 >
                   Kirim via WhatsApp
                 </a>
@@ -152,7 +152,7 @@ export function OrderSheet({ open, onClose }: { open: boolean; onClose: () => vo
                 <button
                   type="button"
                   onClick={copy}
-                  className="rounded-card bg-accent px-6 py-3 font-medium text-ink transition duration-[120ms] ease-tactile active:scale-[0.97]"
+                  className="rounded-card bg-accent px-6 py-3 font-medium text-on-accent transition duration-[120ms] ease-tactile active:scale-[0.97]"
                 >
                   {copied ? "Tersalin ✓" : "Salin pesan"}
                 </button>

@@ -22,6 +22,11 @@
   /* Ring fokus keyboard. Accent-deep di atas cream ≈ 4.7:1; di roast mode nilainya
      ditukar ke accent karena accent-deep cuma 3.2:1 di latar gelap. */
   --color-focus: #9a5b2a;
+  /* Teks di atas permukaan aksen. Dipisah dari --color-ink karena ink berbalik
+     jadi terang di tema gelap, sementara aksen tetap terang — tombol yang menulis
+     text-ink di atas bg-accent jadi 2.8:1 begitu temanya bertukar. Token ini yang
+     memastikan pasangannya ikut berpindah. Di atas Toffee: 4.64:1. */
+  --color-on-accent: #2a2019;
 
   /* Type ramp. Ukuran fluid antara batas bawah & atas riset 08. */
   --text-display-1: clamp(3.5rem, 4vw + 2rem, 5.5rem);
@@ -65,7 +70,11 @@
 
 /* Dark "Roast" — dipakai hanya di /order (QR dine-in).
    Utility Tailwind v4 merujuk var, jadi override berskala cukup di sini.
-   --color-line versi roast diturunkan sendiri (riset 08 tak menyebutkannya). */
+   --color-line versi roast diturunkan sendiri (riset 08 tak menyebutkannya).
+
+   Tiga token di bawah ditambahkan setelah rasio kontrasnya dihitung: sebelumnya
+   ketiganya mewarisi nilai tema terang, yang jadi tak terbaca begitu latarnya
+   membalik. Semua angka diukur terhadap --color-paper roast. */
 .theme-roast {
   --color-paper: #221914;
   --color-paper-deep: #2c2119;
@@ -74,7 +83,14 @@
   --color-line: #3a2c22;
   --color-scrim: #120c09;
   --color-focus: #c17a3f; /* ≈ 5:1 di atas roast bg */
+  /* Dipakai sebagai teks tag menu. Nilai terang mewarisi 3.2:1 — di bawah 4.5. */
+  --color-accent-deep: #cb8a4f; /* 5.99:1 */
+  /* Border + teks tombol sekunder. Nilai terang mewarisi 2.3:1. */
+  --color-coffee: #b08a66; /* 5.48:1 */
+  /* Aksen tetap Toffee yang terang, jadi pasangan teksnya tetap gelap. */
+  --color-on-accent: #2a2019; /* 4.64:1 di atas Toffee */
 }
+
 
 /* clip, bukan hidden — hidden pada elemen akar mematikan position: sticky
    di dalamnya, dan header serta filter menu bergantung padanya. */
@@ -109,6 +125,9 @@ body {
 @utility paper-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
 }
+
+
+
 
 /* Grading seragam foto stock: desaturasi tipis, kontras diturunkan sedikit,
    hangat digeser ke kuning. Tujuannya menyatukan foto dari fotografer berbeda
