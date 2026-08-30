@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { deliveryPlatforms, schedule, shop } from "@/data/shop";
+import { schedule, shop } from "@/data/shop";
 import { photos } from "@/data/photos";
 import { menuPhotoCredits } from "@/data/menu";
-import { platformMarks } from "@/components/platform-mark";
 
 /** Fotografer suasana (bertaut) lalu fotografer menu (nama saja), tanpa duplikat. */
 const sceneCredits = Object.values(photos)
@@ -59,40 +58,12 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li className="text-ink-soft">{shop.instagram}</li>
-            </ul>
-
-            <p className="mt-6 font-mono text-label uppercase text-ink-soft">Delivery</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {deliveryPlatforms.map((p) => {
-                const Mark = platformMarks[p.name];
-                const content = (
-                  <>
-                    {Mark ? <Mark /> : null}
-                    <span className="font-mono text-label uppercase">{p.name}</span>
-                  </>
-                );
-                return (
-                  <li key={p.name}>
-                    {p.url ? (
-                      <a
-                        href={p.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-2 transition duration-[120ms] ease-tactile hover:border-accent hover:text-accent-deep active:scale-[0.97]"
-                      >
-                        {content}
-                      </a>
-                    ) : (
-                      <span
-                        title="Belum ada toko di platform ini — situs showcase"
-                        className="flex items-center gap-2 rounded-full border border-dashed border-line px-3 py-2 text-ink-soft"
-                      >
-                        {content}
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
+              <li>
+                {/* Delivery punya sectionnya sendiri tepat di atas footer. */}
+                <a href="#delivery" className="underline decoration-line underline-offset-4 hover:text-accent-deep">
+                  Pesan lewat aplikasi
+                </a>
+              </li>
             </ul>
           </div>
         </div>

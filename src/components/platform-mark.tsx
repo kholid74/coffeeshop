@@ -1,54 +1,78 @@
 /**
- * Mark platform delivery — digambar ulang secara sederhana, monokrom, mengikuti
- * riset 05 ("ikon platform monokrom di dalam pill ber-styling brand").
- * Ini bukan aset logo resmi: Kopi Renjana fiktif, jadi menempelkan logo asli akan
- * menyiratkan kemitraan yang tidak ada. Kalau situs ini dipakai toko sungguhan,
- * ganti path di sini dengan SVG resmi dari masing-masing platform.
+ * Mark platform delivery — digambar ulang secara sederhana, satu tinta.
+ *
+ * Ini bukan aset logo resmi. Kopi Renjana fiktif, jadi menempelkan artwork asli
+ * akan menyiratkan kemitraan yang tidak ada. Karena nama platformnya tercetak
+ * tepat di bawah mark, mark tak perlu memikul beban pengenalan merek — tugasnya
+ * cuma satu: terbaca sebagai "diantar", dan terlihat sekeluarga.
+ *
+ * Digambar sepenuh kotak 24, tanpa bingkai. Versi sebelumnya memakai bingkai
+ * kotak membulat, dan bingkai itu memakan sepertiga ruang — motornya jadi
+ * gumpalan dan tasnya terbaca sebagai tong sampah pada 40px.
+ *
+ * Kalau situs ini dipakai toko sungguhan: ganti isi <svg> di bawah dengan path
+ * dari SVG resmi masing-masing platform. Bentuk komponennya tak perlu berubah.
+ *
+ * Semua path memakai currentColor supaya mark ikut warna teks induknya — itu
+ * yang menjaganya tetap selaras dengan palet, di terang maupun roast mode.
  */
 type MarkProps = { className?: string };
 
-const base = "h-4 w-4 shrink-0";
+/** Ukuran tidak dikunci di sini: pemanggil yang menentukan lewat className. */
+function Frame({ className, children }: MarkProps & { children: React.ReactNode }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`shrink-0 ${className}`}
+    >
+      {children}
+    </svg>
+  );
+}
 
 export function GoFoodMark({ className = "" }: MarkProps) {
   return (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden className={`${base} ${className}`}>
-      <circle cx="10" cy="10" r="7.2" stroke="currentColor" strokeWidth="1.6" />
-      <path
-        d="M12.4 7.6h-2.6a2.4 2.4 0 1 0 0 4.8h2.2v-2h-1.6"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <Frame className={className}>
+      {/* Motor — yang mengantar, bukan yang memasak.
+          Roda sengaja kecil: pada 40px, roda besar menelan bodinya dan
+          siluetnya berubah jadi traktor. */}
+      <circle cx="6" cy="17" r="2.8" />
+      <circle cx="18" cy="17" r="2.8" />
+      <path d="M8.8 17h6.4" />
+      <path d="M15.2 17 12 9.6H9.4" />
+      <path d="M18 14.2V9.2h-2.6" />
+    </Frame>
   );
 }
 
 export function GrabFoodMark({ className = "" }: MarkProps) {
   return (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden className={`${base} ${className}`}>
-      <path
-        d="M4.2 13.6c1.9-4.6 4.3-7 7.1-7 2 0 3.4 1.2 3.4 3 0 2.2-1.9 3.6-4 3.6-1.2 0-2-.5-2-1.3 0-.7.6-1.1 1.4-1.1.6 0 1 .2 1.3.5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <Frame className={className}>
+      {/* Rute dari toko ke pin tujuan.
+          Kurva melipat khas Grab sempat dicoba, tapi pada 40px ia terbaca
+          sebagai simbol "@" — dan nama platformnya sudah tercetak di bawah,
+          jadi mark ini lebih berguna menerangkan "diantar" daripada mengeja
+          merek yang tak bisa dikenali. */}
+      <path d="M5.5 19.6c0-3.4 2.5-5.2 5.8-5.2s5.8-1.8 5.8-5.2" />
+      <circle cx="17.1" cy="6.9" r="2.3" />
+      <circle cx="5.5" cy="19.6" r="1.1" />
+    </Frame>
   );
 }
 
 export function ShopeeFoodMark({ className = "" }: MarkProps) {
   return (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden className={`${base} ${className}`}>
-      <path
-        d="M4.4 7.2h11.2l-.9 8.2a1 1 0 0 1-1 .9H6.3a1 1 0 0 1-1-.9L4.4 7.2Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path d="M7.4 7.2a2.6 2.6 0 0 1 5.2 0" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-    </svg>
+    <Frame className={className}>
+      {/* Tas belanja bergagang. */}
+      <path d="M5 8.6h14l-1 10.1a1.4 1.4 0 0 1-1.4 1.3H7.4A1.4 1.4 0 0 1 6 18.7L5 8.6Z" />
+      <path d="M9.2 8.6a2.8 2.8 0 0 1 5.6 0" />
+    </Frame>
   );
 }
 
