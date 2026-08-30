@@ -126,8 +126,47 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
 }
 
+/* Rule ganda — tebal lalu tipis, aturan nameplate koran.
+   Dibuat dari satu background, bukan dua border atau pseudo-element: jaraknya
+   jadi tak bisa digeser padding elemen, dan tak ada node tambahan yang harus
+   diingat saat markup-nya berubah. */
+@utility rule-double {
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-ink) 0 2px,
+    transparent 2px 5px,
+    var(--color-line) 5px 6px,
+    transparent 6px
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 6px;
+  background-position: top;
+}
 
+/* Drop cap — huruf pertama diturunkan ke dalam kolom, cara paragraf pembuka
+   ditandai di halaman cetak sejak sebelum ada web. Murni tipografi: tak ada yang
+   perlu digambar, jadi tak ada yang bisa gagal digambar.
+   float + line-height di bawah 1 yang membuatnya duduk di dalam kolom, bukan
+   mendorong baris pertama ke bawah. */
+@utility drop-cap {
+  &::first-letter {
+    float: left;
+    padding-right: 0.09em;
+    padding-top: 0.02em;
+    font-family: var(--font-display);
+    font-size: 3.3em;
+    font-weight: 500;
+    line-height: 0.78;
+    color: var(--color-accent-deep);
+  }
+}
 
+/* Misregistrasi — plat aksen meleset sedikit dari plat tinta, seperti cetak dua
+   warna yang platnya tak presisi. Dipakai sangat hemat: satu elemen per halaman.
+   Lebih dari itu berhenti terbaca sebagai cetakan dan mulai terbaca sebagai bug. */
+@utility misregister {
+  text-shadow: 2px 2px 0 var(--color-accent);
+}
 
 /* Grading seragam foto stock: desaturasi tipis, kontras diturunkan sedikit,
    hangat digeser ke kuning. Tujuannya menyatukan foto dari fotografer berbeda

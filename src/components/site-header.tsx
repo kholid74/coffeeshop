@@ -33,7 +33,14 @@ export function SiteHeader() {
               Bandung
             </p>
 
-            <Link href="/" className="font-display text-display-2 leading-none tracking-tight">
+            {/* Satu-satunya elemen yang memakai misregistrasi. Plat aksen meleset
+                1.5px dari plat tinta — cetak dua warna yang platnya tak presisi.
+                Dipakai di sini saja: kalau menyebar, ia berhenti terbaca sebagai
+                cetakan dan mulai terbaca sebagai bug rendering. */}
+            <Link
+              href="/"
+              className="misregister font-display text-display-2 leading-none tracking-tight"
+            >
               {shop.name}
             </Link>
 
@@ -44,8 +51,11 @@ export function SiteHeader() {
         </div>
       </header>
 
-      {/* Kaki masthead — menempel di atas saat menggulir. */}
-      <div className="sticky top-0 z-40 h-[var(--nav-h)] border-y border-line bg-paper">
+      {/* Kaki masthead — menempel di atas saat menggulir.
+          Rule ganda di atasnya adalah aturan nameplate: di koran, garis tebal-tipis
+          itu yang memisahkan nama terbitan dari isinya. Hairline biasa tak
+          mengklaim otoritas apa pun. */}
+      <div className="rule-double sticky top-0 z-40 h-[var(--nav-h)] border-b border-line bg-paper">
         <nav
           aria-label="Navigasi utama"
           className="mx-auto flex h-full w-full max-w-6xl items-center gap-x-6 overflow-x-auto px-6 sm:justify-center sm:px-10"

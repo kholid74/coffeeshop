@@ -2,6 +2,7 @@ import Link from "next/link";
 import { schedule, shop } from "@/data/shop";
 import { photos } from "@/data/photos";
 import { menuPhotoCredits } from "@/data/menu";
+import { Dinkus } from "@/components/dinkus";
 
 /** Fotografer suasana (bertaut) lalu fotografer menu (nama saja), tanpa duplikat. */
 const sceneCredits = Object.values(photos)
@@ -68,9 +69,11 @@ export function SiteFooter() {
           </div>
         </div>
 
+        <Dinkus className="mt-14" />
+
         {/* Fine print. Sengaja kecil dan redup: informasinya wajib ada, tapi bukan
             yang harus dibaca lebih dulu daripada menu. */}
-        <div className="mt-14 flex flex-wrap items-baseline gap-x-3 gap-y-2 border-t border-line pt-5 text-[11px] leading-relaxed text-ink-soft/70">
+        <div className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-2 border-t border-line pt-5 text-[11px] leading-relaxed text-ink-soft/70">
           <p>
             Situs showcase — {shop.name} brand fiktif, bukan bisnis yang beroperasi.
           </p>

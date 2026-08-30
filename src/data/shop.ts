@@ -1,3 +1,5 @@
+import type { FacilityIconName } from "@/components/facility-icon";
+
 /**
  * Profil toko. Semua fiktif — ini showcase, bukan bisnis yang berdiri.
  * Nomor WA sengaja kosong: tombol pesan masuk mode demo selama nilainya "".
@@ -69,15 +71,17 @@ export const crowdLegend: Record<1 | 2 | 3, string> = {
 export type Facility = {
   label: string;
   detail: string;
+  /** Kunci ikon — riset 02 meminta badge ikon, bukan daftar teks polos. */
+  icon: FacilityIconName;
 };
 
 export const facilities: Facility[] = [
-  { label: "WiFi 100 Mbps", detail: "Dua router, satu khusus area kerja. SSID: renjana-kerja" },
-  { label: "Colokan tiap meja", detail: "Termasuk meja komunal. Bawa adaptor sendiri kalau kepala colokannya besar" },
-  { label: "Area quiet", detail: "Lantai dua, tanpa musik keras. Telepon dialihkan ke teras" },
-  { label: "Meja komunal 8 kursi", detail: "Buat kerja bareng atau meeting kecil" },
-  { label: "Non-smoking di dalam", detail: "Smoking area di teras belakang" },
-  { label: "Parkir motor & mobil", detail: shop.parking },
+  { icon: "wifi", label: "WiFi 100 Mbps", detail: "Dua router, satu khusus area kerja. SSID: renjana-kerja" },
+  { icon: "power", label: "Colokan tiap meja", detail: "Termasuk meja komunal. Bawa adaptor sendiri kalau kepala colokannya besar" },
+  { icon: "quiet", label: "Area quiet", detail: "Lantai dua, tanpa musik keras. Telepon dialihkan ke teras" },
+  { icon: "table", label: "Meja komunal 8 kursi", detail: "Buat kerja bareng atau meeting kecil" },
+  { icon: "smoke", label: "Non-smoking di dalam", detail: "Smoking area di teras belakang" },
+  { icon: "parking", label: "Parkir motor & mobil", detail: shop.parking },
 ];
 
 export type DeliveryPlatform = {

@@ -1,10 +1,22 @@
 import Link from "next/link";
 import { Photo } from "@/components/photo";
 import { LocationMap } from "@/components/location-map";
+import { Dinkus } from "@/components/dinkus";
+import { FacilityIcon, type FacilityIconName } from "@/components/facility-icon";
+import { CutCassette } from "@/components/cut-cassette";
 import { photos } from "@/data/photos";
 import { featuredMenu } from "@/data/menu";
 import { crowdLegend, crowdPattern, facilities, playlist, schedule, shop } from "@/data/shop";
 import { formatRupiah } from "@/lib/format";
+
+/** Grid suasana: rasio dan span sengaja tak seragam — empat kotak sama besar
+ *  adalah ciri template. */
+const ambience = [
+  { key: "community", span: "md:col-span-7", aspect: "aspect-[3/2]", sizes: "(min-width: 768px) 55vw, 100vw" },
+  { key: "texture", span: "md:col-span-5", aspect: "aspect-[4/5]", sizes: "(min-width: 768px) 35vw, 100vw" },
+  { key: "beans", span: "md:col-span-5 md:col-start-4", aspect: "aspect-[5/4]", sizes: "(min-width: 768px) 40vw, 100vw" },
+  { key: "crema", span: "md:col-span-3", aspect: "aspect-[3/4]", sizes: "(min-width: 768px) 25vw, 100vw" },
+] as const satisfies readonly { key: keyof typeof photos; span: string; aspect: string; sizes: string }[];
 
 const levelColor: Record<1 | 2 | 3, string> = {
   1: "bg-sage",
@@ -50,7 +62,7 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/menu"
-                className="rounded-card bg-accent px-6 py-3 font-medium text-ink shadow-card transition duration-[120ms] ease-tactile hover:bg-accent-deep hover:text-paper active:scale-[0.97]"
+                className="rounded-card bg-accent px-6 py-3 font-medium text-on-accent shadow-card transition duration-[120ms] ease-tactile hover:bg-accent-deep hover:text-paper active:scale-[0.97]"
               >
                 Pesan Sekarang
               </Link>
@@ -74,14 +86,21 @@ export default function HomePage() {
         </div>
 
         {/* Pemicu konversi Persona A — di atas lipatan, bukan terkubur di FAQ. */}
-        <ul className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6 font-mono text-label uppercase text-ink-soft">
-          <li>WiFi 100 Mbps</li>
-          <li aria-hidden>·</li>
-          <li>Colokan tiap meja</li>
-          <li aria-hidden>·</li>
-          <li>Area quiet lantai dua</li>
-          <li aria-hidden>·</li>
-          <li>Buka {schedule[0].open}</li>
+        {/* Riset 02 meminta badge ikon di atas lipatan. Ikonnya sekaligus
+            menggantikan titik pemisah — dua penanda untuk satu pekerjaan itu
+            berlebihan. */}
+        <ul className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-line pt-6 font-mono text-label uppercase text-ink-soft">
+          {[
+            { icon: "wifi", text: "WiFi 100 Mbps" },
+            { icon: "power", text: "Colokan tiap meja" },
+            { icon: "quiet", text: "Area quiet lantai dua" },
+            { icon: "clock", text: `Buka ${schedule[0].open}` },
+          ].map((f) => (
+            <li key={f.text} className="flex items-center gap-2">
+              <FacilityIcon name={f.icon as FacilityIconName} className="h-4 w-4 text-accent-deep" />
+              {f.text}
+            </li>
+          ))}
         </ul>
       </section>
 
@@ -96,7 +115,8 @@ export default function HomePage() {
               Renjana dimulai dari satu mesin espresso secondhand di garasi.
             </h2>
             <div className="mt-6 flex flex-col gap-4 text-body-lg text-ink-soft">
-              <p>
+              {/* Drop cap menandai paragraf pembuka, kebiasaan halaman cetak. */}
+              <p className="drop-cap">
                 Kami nggak jual &ldquo;pengalaman premium&rdquo;. Kami bikin kopi yang kami sendiri mau
                 minum tiap hari — biji dari petani lokal yang kami kenal namanya, diseduh orang yang
                 peduli, di tempat yang bikin kamu betah. Nggak lebih, nggak kurang.
@@ -105,13 +125,16 @@ export default function HomePage() {
                 Bukan yang paling murah di Bandung. Tapi kalau kamu tanya tanggal sangrai, kami bisa
                 jawab sampai harinya.
               </p>
+              {/* Jeda tipografis, bukan hiasan: menandai cerita sudah selesai
+                  sebelum halaman pindah ke menu. */}
+              <Dinkus className="mt-10" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Menu preview */}
-      <section id="menu" className="border-t border-line bg-paper-deep">
+      <section id="menu" className="rule-double bg-paper-deep">
         <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:px-10 md:py-28">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading eyebrow="Menu" title="Yang paling sering dipesan">
@@ -147,7 +170,7 @@ export default function HomePage() {
                   <span className="font-mono text-price">{formatRupiah(featuredMenu[0].price)}</span>
                   <Link
                     href="/menu"
-                    className="rounded-card bg-accent px-4 py-2 font-mono text-label uppercase text-ink transition duration-[120ms] ease-tactile active:scale-[0.97]"
+                    className="rounded-card bg-accent px-4 py-2 font-mono text-label uppercase text-on-accent transition duration-[120ms] ease-tactile active:scale-[0.97]"
                   >
                     Pesan
                   </Link>
@@ -197,9 +220,12 @@ export default function HomePage() {
 
               <ul className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
                 {facilities.map((f) => (
-                  <li key={f.label}>
-                    <p className="font-medium">{f.label}</p>
-                    <p className="mt-1 text-ink-soft">{f.detail}</p>
+                  <li key={f.label} className="flex gap-3">
+                    <FacilityIcon name={f.icon} className="mt-0.5 h-6 w-6 text-accent-deep" />
+                    <div className="min-w-0">
+                      <p className="font-medium">{f.label}</p>
+                      <p className="mt-1 text-ink-soft">{f.detail}</p>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -273,27 +299,20 @@ export default function HomePage() {
             </p>
           </SectionHeading>
 
+          {/* Tiap foto memikul kreditnya sendiri, seperti di halaman koran.
+              Kreditnya memang terulang di footer — di media cetak begitu juga,
+              dan baris kecil ini yang mengisi ruang di bawah tiap gambar. */}
           <div className="mt-12 grid gap-6 md:grid-cols-12">
-            <Photo
-              {...photos.community}
-              sizes="(min-width: 768px) 55vw, 100vw"
-              className="aspect-[3/2] w-full md:col-span-7"
-            />
-            <Photo
-              {...photos.texture}
-              sizes="(min-width: 768px) 35vw, 100vw"
-              className="aspect-[4/5] w-full md:col-span-5"
-            />
-            <Photo
-              {...photos.beans}
-              sizes="(min-width: 768px) 40vw, 100vw"
-              className="aspect-[5/4] w-full md:col-span-5 md:col-start-4"
-            />
-            <Photo
-              {...photos.crema}
-              sizes="(min-width: 768px) 25vw, 100vw"
-              className="aspect-[3/4] w-full md:col-span-3"
-            />
+            {ambience.map((a) => (
+              <figure key={a.key} className={a.span}>
+                <Photo {...photos[a.key]} sizes={a.sizes} className={`${a.aspect} w-full`} />
+                {photos[a.key].credit ? (
+                  <figcaption className="mt-2 font-mono text-label uppercase text-ink-soft/70">
+                    Foto — {photos[a.key].credit?.author}
+                  </figcaption>
+                ) : null}
+              </figure>
+            ))}
           </div>
         </div>
       </section>
@@ -312,7 +331,7 @@ export default function HomePage() {
             </div>
 
             <div className="md:col-span-4 md:col-start-9">
-              <p className="font-mono text-label uppercase text-ink-soft">Alamat</p>
+              <p className="flex items-center gap-2 font-mono text-label uppercase text-ink-soft"><FacilityIcon name="pin" className="h-4 w-4" />Alamat</p>
               <p className="mt-3 text-body-lg">
                 {shop.address.street}
                 <br />
@@ -321,7 +340,7 @@ export default function HomePage() {
                 {shop.address.city}
               </p>
 
-              <p className="mt-8 font-mono text-label uppercase text-ink-soft">Jam buka</p>
+              <p className="mt-8 flex items-center gap-2 font-mono text-label uppercase text-ink-soft"><FacilityIcon name="clock" className="h-4 w-4" />Jam buka</p>
               <ul className="mt-3 flex flex-col gap-1.5">
                 {schedule.map((d) => (
                   <li key={d.day} className="flex items-baseline justify-between gap-6">
@@ -333,7 +352,7 @@ export default function HomePage() {
                 ))}
               </ul>
 
-              <p className="mt-8 font-mono text-label uppercase text-ink-soft">Parkir</p>
+              <p className="mt-8 flex items-center gap-2 font-mono text-label uppercase text-ink-soft"><FacilityIcon name="parking" className="h-4 w-4" />Parkir</p>
               <p className="mt-3 text-ink-soft">{shop.parking}</p>
             </div>
           </div>
@@ -356,6 +375,9 @@ export default function HomePage() {
               >
                 Dengar di Spotify
               </a>
+
+              {/* Kaset menandai ini kurasi tangan, bukan playlist algoritma. */}
+              <CutCassette className="mt-10 hidden w-44 text-ink-soft/70 sm:block" />
             </div>
 
             {/* Kartu tracklist bergaya struk — bukan iframe hijau 352px. */}
