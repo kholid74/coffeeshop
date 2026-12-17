@@ -28,6 +28,11 @@ export const metadata: Metadata = {
   title: "Kopi Renjana — Kopi serius, suasana santai.",
   description:
     "Specialty coffee buat kamu yang kerja, nongkrong, atau sekadar butuh alasan keluar rumah.",
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: { index: false, follow: false },
+  },
   applicationName: "Kopi Renjana",
   appleWebApp: { capable: true, title: "Kopi Renjana", statusBarStyle: "black-translucent" },
   icons: {
