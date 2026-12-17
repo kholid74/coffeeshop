@@ -6,7 +6,7 @@ import { shop } from "@/data/shop";
 export const metadata: Metadata = {
   title: "Pesan dari meja — Kopi Renjana",
   description: "Halaman pesan dine-in. Scan QR di meja, pilih menu, kirim ke barista.",
-  robots: { index: false },
+  robots: { index: false, follow: false },
 };
 
 /** Nomor meja hanya boleh angka — sisanya diperlakukan sebagai QR yang tak terbaca. */
